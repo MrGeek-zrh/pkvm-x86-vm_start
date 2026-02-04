@@ -188,7 +188,7 @@ fi
 # IOMMU exposure (independent of PKVM_X86_ALIGN)
 if [[ "$IOMMU" == "1" ]]; then
     # Matches pkvm-x86/platform/q35/Makefile's IOMMU device.
-    IOMMU_OPTS=(-device intel-iommu,intremap=on,eim=on,caching-mode=on,aw-bits=48,device-iotlb=on)
+    IOMMU_OPTS=(-device intel-iommu,aw-bits=48,device-iotlb=on)
 fi
 
 # 如果存在cloud-init ISO，首次启动时挂载
@@ -242,7 +242,7 @@ fi
 # pkvm-x86 q35 target uses in-kernel irqchip; enable it in align mode to avoid
 # subtle interrupt/timer issues when running pkvm-x86 kernels.
 if [[ "$PKVM_X86_ALIGN" == "1" && "${ACCEL_OPTS[*]}" == "-accel kvm" ]]; then
-    ACCEL_OPTS=(-accel kvm,kernel-irqchip=on)
+    ACCEL_OPTS=(-accel kvm,kernel-irqchip=split)
 fi
 
 # Match pkvm-x86/platform/q35/Makefile's overcommit flag in align mode.
